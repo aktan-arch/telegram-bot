@@ -15,7 +15,7 @@ async def on_startup():
 
 async def main():
     await on_startup()
-    print("Бот иштеп жатат...")
+    print("Бот работает...")
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
