@@ -33,3 +33,27 @@ def get_joined_data():
     result = cursor.fetchall()
     conn.close()
     return result    
+
+def delete_user(phone):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "DELETE FROM courses WHERE phone = ?",
+        (phone,)
+    )
+    cursor.execute(
+        "DELETE FROM users WHERE phone = ?",
+        (phone,)
+    )
+    conn.commit()
+    conn.close()
+
+def update_user(phone, new_name):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "UPDATE users SET name = ? WHERE phone = ?",
+        (new_name, phone)
+    )
+    conn.commit()
+    conn.close()
